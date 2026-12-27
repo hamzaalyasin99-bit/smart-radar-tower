@@ -2,6 +2,8 @@
 
 An educational Arduino Uno R3 prototype that visualizes ultrasonic distance measurements across a 180° sweep using a servo-mounted HC-SR04 sensor, an SSD1306 OLED and a USB-connected browser dashboard.
 
+Developed as a collaborative academic prototype involving Electrical, Computer, and Industrial Engineering students. This repository documents the shared build without including student identifiers.
+
 ![Assembled prototype](media/finished/prototype-tower.png)
 
 ## Engineering highlights
@@ -17,9 +19,11 @@ An educational Arduino Uno R3 prototype that visualizes ultrasonic distance meas
 | Valid distance | State | Green LED | Red LED | Buzzer | Scanning |
 | --- | --- | --- | --- | --- | --- |
 | 2–9 cm | DANGER | Off | On | On | Pauses |
-| 10–50 cm | WARNING | Off | On | Off | Continues or resumes after three clear readings |
-| 51–250 cm | SAFE | On | Off | Off | Continues |
-| Invalid/no echo | SAFE (firmware default) | On | Off | Off | Continues |
+| 10–50 cm | WARNING | Off | On | Off | Continues or resumes after three consecutive non-danger readings |
+| 51–250 cm | SAFE | On | Off | Off | Continues or resumes after three consecutive non-danger readings |
+| Invalid/no echo | SAFE (firmware default) | On | Off | Off | Continues or resumes after three consecutive non-danger readings |
+
+After a valid distance below 10 cm, the servo pauses. It resumes after three consecutive readings outside the danger state (including invalid/no-echo readings). While paused, the LED and buzzer still reflect the latest reading.
 
 An invalid/no-echo reading is **not** proof that the surroundings are safe. The prototype is educational and is not a protective or certified safety device.
 
